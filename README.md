@@ -42,7 +42,7 @@ Run on the Proxmox host:
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/mews-se/dietpi-factory/main/proxmox/create-dietpi-vm.sh)"
 ```
 
-The official Proxmox qcow2 is downloaded, the profile is injected into the disk image before the first boot and the VM sets itself up unattended. The disk is grown when a larger size than the image's 8 GiB is requested. Both BIOS (default) and UEFI images are supported, UEFI gets OVMF and an EFI disk with Secure Boot ready, the images ship the signed Debian boot chain. The disk is attached with discard and SSD emulation so TRIM reaches thin storage.
+The official DietPi VM qcow2 is downloaded, the profile is injected into the disk image before the first boot and the VM sets itself up unattended. The disk is grown when a larger size than the image's 8 GiB is requested. Both BIOS (default) and UEFI images are supported, UEFI gets OVMF and an EFI disk with Secure Boot ready, the images ship the signed Debian boot chain. The disk is attached with discard and SSD emulation so TRIM reaches thin storage.
 
 ## Flashable image (Pi and bare metal)
 
@@ -78,7 +78,7 @@ With the default password the first run setup logs two FAILED lines about "passw
 factory.sh                      profile wizard, writes profiles/<name>/ (gitignored)
 config/dietpi.txt               base profile
 proxmox/create-dietpi-lxc.sh    LXC creator
-proxmox/create-dietpi-vm.sh     VM creator from the official Proxmox qcow2
+proxmox/create-dietpi-vm.sh     VM creator from the official VM qcow2
 scripts/bake-image.sh           bakes a profile into an official image
 vps/convert-to-dietpi.sh        converts a running Debian system to DietPi
 ```
