@@ -83,7 +83,7 @@ scripts/bake-image.sh           bakes a profile into an official image
 vps/convert-to-dietpi.sh        converts a running Debian system to DietPi
 ```
 
-A generic DietPi LXC script pair, [ct/dietpi.sh](https://github.com/community-scripts/DevScripts/blob/main/ct/dietpi.sh) and [install/dietpi-install.sh](https://github.com/community-scripts/DevScripts/blob/main/install/dietpi-install.sh), is merged in the community-scripts development repo.
+A generic DietPi LXC script is part of the [Proxmox VE Helper-Scripts](https://community-scripts.org/scripts/dietpi): [ct/dietpi.sh](https://github.com/community-scripts/ProxmoxVE/blob/main/ct/dietpi.sh) and [install/dietpi-install.sh](https://github.com/community-scripts/ProxmoxVE/blob/main/install/dietpi-install.sh).
 
 ## Notes
 
