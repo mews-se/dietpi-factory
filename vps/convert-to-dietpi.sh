@@ -192,7 +192,9 @@ fi
 DIETPI_REF=$(resolve_dietpi_ref) || { echo "Error: could not resolve the DietPi master commit, check the network and retry." >&2; exit 1; }
 INSTALLER_URL=https://raw.githubusercontent.com/MichaIng/DietPi/$DIETPI_REF/.build/images/dietpi-installer
 
-TMPD=$(mktemp -d)
+# not in /tmp: where that is no tmpfs yet, the installer mounts one over it
+# and the profile would be gone when it is needed afterwards
+TMPD=$(mktemp -d -p /run)
 trap 'rm -rf "$TMPD"' EXIT
 if [ -n "$PROFILE_DIR" ]; then
     cp "$PROFILE_DIR/dietpi.txt" "$TMPD/dietpi.txt"
