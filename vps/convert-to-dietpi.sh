@@ -346,6 +346,10 @@ rm -f "$TMPD"/dietpi-installer
 # which would freeze updates at this commit, point updates back at master
 sed -i 's/^DEV_GITBRANCH=.*/DEV_GITBRANCH=master/' /boot/dietpi.txt
 
+# the installer writes its own sources.list and leaves these next to it, every
+# apt run would warn about duplicates
+rm -f /etc/apt/sources.list.d/debian.sources /etc/apt/sources.list.d/raspi.sources
+
 # dietpi-software initialises Dropbear as pre-installed although containers
 # never ship it, which makes the first run skip the SSH server.
 # The installer seeds the state file itself since MichaIng/DietPi@4a26253,
