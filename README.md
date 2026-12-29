@@ -6,7 +6,7 @@
 ![Deploys to: Proxmox](https://img.shields.io/badge/deploys%20to-Proxmox-E57000.svg?logo=proxmox&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-dietpi-factory sets up new [DietPi](https://github.com/MichaIng/DietPi) machines unattended. Describe the setup once in a profile - hostname, network, SSH, software - and deploy it to Proxmox containers and VMs, flashable images for the Pi and bare metal, or a Debian system that is already running. The machine boots headless and configures itself, driven by DietPi's own automation.
+dietpi-factory sets up new [DietPi](https://github.com/MichaIng/DietPi) machines unattended. Describe the setup once in a profile - hostname, network, SSH, software - and deploy it to a Proxmox VM, a flashable image for the Pi and bare metal, or a Debian system that is already running. The machine boots headless and configures itself, driven by DietPi's own automation.
 
 ## Profiles
 
@@ -19,20 +19,14 @@ The wizard asks for hostname, timezone, keyboard and locale, network, SSH server
 Every deployment script takes a profile directory as first argument (second for bake-image.sh) or the PROFILE_DIR variable. With the `bash -c` one liners the argument needs a placeholder in front, since the first word after the command becomes `$0`:
 
 ```
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/mews-se/dietpi-factory/main/proxmox/create-dietpi-lxc.sh)" _ profiles/myprofile
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/mews-se/dietpi-factory/main/proxmox/create-dietpi-vm.sh)" _ profiles/myprofile
 ```
 
-Without a profile, minimal defaults are used: DHCP, headless, unattended, DietPi's own choices for everything else. `ASSUME_DEFAULTS=1` skips all dialogs in the Proxmox scripts.
+Without a profile, minimal defaults are used: DHCP, headless, unattended, DietPi's own choices for everything else. `ASSUME_DEFAULTS=1` skips all dialogs in the Proxmox script.
 
 ## Proxmox LXC
 
-Run on the Proxmox host:
-
-```
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/mews-se/dietpi-factory/main/proxmox/create-dietpi-lxc.sh)"
-```
-
-Answer the dialogs (container ID, resources, storage, DHCP or static). A Debian container is created and converted to DietPi with the official dietpi-installer, then restarted so the first boot setup finishes on its own.
+Use the DietPi script from the [Proxmox VE Helper-Scripts](https://community-scripts.org/scripts/dietpi). It asks for its own settings and does not read the profiles from this repo.
 
 ## Proxmox VM
 
@@ -77,13 +71,10 @@ With the default password the first run setup logs two FAILED lines about "passw
 ```
 factory.sh                      profile wizard, writes profiles/<name>/ (gitignored)
 config/dietpi.txt               base profile
-proxmox/create-dietpi-lxc.sh    LXC creator
 proxmox/create-dietpi-vm.sh     VM creator from the official VM qcow2
 scripts/bake-image.sh           bakes a profile into an official image
 vps/convert-to-dietpi.sh        converts a running Debian system to DietPi
 ```
-
-A generic DietPi LXC script is part of the [Proxmox VE Helper-Scripts](https://community-scripts.org/scripts/dietpi): [ct/dietpi.sh](https://github.com/community-scripts/ProxmoxVE/blob/main/ct/dietpi.sh) and [install/dietpi-install.sh](https://github.com/community-scripts/ProxmoxVE/blob/main/install/dietpi-install.sh).
 
 ## Notes
 
