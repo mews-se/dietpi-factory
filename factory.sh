@@ -104,17 +104,6 @@ valid_ipv4() {
     for o in $1; do [ "$o" -le 255 ] || return 1; done
 }
 
-valid_netmask() {
-    valid_ipv4 "$1" || return 1
-    local IFS=. o m=0
-    for o in $1; do m=$(( (m << 8) | o )); done
-    # the ones must be contiguous from the top; /0 and /32 pass that test
-    # but make no sense with the gateway the wizard always requires
-    local inv=$(( ~m & 4294967295 ))
-    (( m != 0 && inv != 0 )) || return 1
-    (( (inv & (inv + 1)) == 0 ))
-}
-
 PROFILE=$(ask "Profile" "Profile name (directory under profiles/):" "default")
 [ -n "$PROFILE" ] || { echo "Error: profile name is required." >&2; exit 1; }
 case $PROFILE in *[!A-Za-z0-9._-]*|.|..) echo "Error: profile name may only contain letters, digits, dot, dash and underscore." >&2; exit 1 ;; esac
@@ -125,20 +114,20 @@ pick_timezone "Europe/London"
 pick_keyboard "gb"
 pick_locale "C.UTF-8"
 
-USESTATIC=0 STATIC_IP='' STATIC_MASK='' STATIC_GW='' STATIC_DNS=''
+USESTATIC=0 STATIC_IP='' STATIC_GW='' STATIC_DNS=''
 if ! confirm "Network" "Use DHCP? (No = static IP)"; then
     USESTATIC=1
-    STATIC_IP=$(ask "Static IP" "IP address:" "")
-    STATIC_MASK=$(ask "Netmask" "Netmask:" "255.255.255.0")
+    STATIC_IP=$(ask "Static IP" "IP address with prefix (e.g. 192.168.0.100/24):" "")
     STATIC_GW=$(ask "Gateway" "Gateway:" "")
     STATIC_DNS=$(ask "DNS" "DNS server(s), space separated:" "9.9.9.9 149.112.112.112")
     # firstboot applies these verbatim, bad values would leave the machine
     # without network
     [ -n "$STATIC_DNS" ] || { echo "Error: static network needs at least one DNS server." >&2; exit 1; }
-    for v in "$STATIC_IP" "$STATIC_GW" $STATIC_DNS; do
+    # without a prefix DietPi assumes /24
+    [[ $STATIC_IP =~ /([1-9]|[12][0-9]|3[0-2])$ ]] || { echo "Error: the static IP must be address/prefix, e.g. 192.168.0.100/24." >&2; exit 1; }
+    for v in "${STATIC_IP%/*}" "$STATIC_GW" $STATIC_DNS; do
         valid_ipv4 "$v" || { echo "Error: '$v' is not a valid IPv4 address." >&2; exit 1; }
     done
-    valid_netmask "$STATIC_MASK" || { echo "Error: '$STATIC_MASK' is not a valid netmask." >&2; exit 1; }
 fi
 
 SSH_CHOICE=$(ask "SSH server" "SSH server (dropbear/openssh/none):" "dropbear")
@@ -202,7 +191,6 @@ mkdir -p "$OUTDIR"
     echo "AUTO_SETUP_NET_USESTATIC=$USESTATIC"
     if [ "$USESTATIC" = 1 ]; then
         echo "AUTO_SETUP_NET_STATIC_IP=$STATIC_IP"
-        echo "AUTO_SETUP_NET_STATIC_MASK=$STATIC_MASK"
         echo "AUTO_SETUP_NET_STATIC_GATEWAY=$STATIC_GW"
         echo "AUTO_SETUP_NET_STATIC_DNS=$STATIC_DNS"
     fi
