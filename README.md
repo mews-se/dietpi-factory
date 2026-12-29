@@ -89,7 +89,7 @@ A generic DietPi LXC script is part of the [Proxmox VE Helper-Scripts](https://c
 
 DietPi reads /boot/dietpi.txt at first boot. With AUTO_SETUP_AUTOMATED=1 the whole setup runs unattended and /boot/Automation_Custom_Script.sh runs at the end when provided. See the [DietPi docs](https://dietpi.com/docs/usage/#how-to-do-an-automatic-base-installation-at-first-boot) and [dietpi.txt](https://github.com/MichaIng/DietPi/blob/master/dietpi.txt).
 
-A few things learned the hard way: dietpi-installer replaces dietpi.txt (the profile is merged in afterwards), installers before v10.7 remove ifupdown2 without a replacement (the scripts install ifupdown either way), DISTRO_TARGET must be preset when there is no tty, and the installer stamps the branch it was launched from as the permanent dietpi-update target, so the scripts point it back at master afterwards or updates would never arrive.
+A few things learned the hard way: dietpi-installer replaces dietpi.txt (the profile is merged in afterwards), DISTRO_TARGET must be preset when there is no tty, and the installer stamps the branch it was launched from as the permanent dietpi-update target, so the scripts point it back at master afterwards or updates would never arrive.
 
 ## Credits
 
