@@ -5,7 +5,8 @@
 #
 # <image> is a URL, a local .img/.img.xz file, or a name/search term matched
 # against https://dietpi.com/downloads/images/ - a partial match like "RPi5"
-# opens a menu with the variants, no argument lists everything.
+# opens a menu with the variants, no argument lists every image.
+# Trixie is preselected, Bookworm images are left out.
 # Needs root on Linux. Output lands in build/ as a flashable .img.
 set -euo pipefail
 
@@ -55,14 +56,14 @@ require_space() {
 
 pick_image() {
     local matches
-    matches=$(curl -fsSL "$BASE_URL/" | grep -oE 'href="DietPi_[^"]*\.img\.xz"' | cut -d'"' -f2 | sort -u | grep -iF -- "$1" || true)
-    [ -n "$matches" ] || { echo "Error: no image matching '$1' at $BASE_URL." >&2; exit 1; }
+    matches=$(curl -fsSL "$BASE_URL/" | grep -oE 'href="DietPi_[^"]*-(Trixie|Forky)[^"]*\.img\.xz"' | cut -d'"' -f2 | sort -u | grep -iF -- "$1" || true)
+    [ -n "$matches" ] || { echo "Error: no Trixie or Forky image matching '$1' at $BASE_URL." >&2; exit 1; }
     if [ "$(wc -l <<< "$matches")" -eq 1 ]; then
         echo "$matches"
     elif [ -t 0 ] && command -v whiptail >/dev/null 2>&1; then
         local opts=()
         while read -r n; do opts+=("$n" ""); done <<< "$matches"
-        whiptail --backtitle "dietpi-factory" --title "Image" --menu "Pick an image:" 22 74 14 "${opts[@]}" 3>&1 1>&2 2>&3
+        whiptail --backtitle "dietpi-factory" --title "Image" --default-item "$(grep -m1 -- '-Trixie\.img' <<< "$matches")" --menu "Pick an image:" 22 74 14 "${opts[@]}" 3>&1 1>&2 2>&3
     else
         echo "Error: '$1' matches several images, be more specific:" >&2
         echo "$matches" >&2

@@ -37,10 +37,9 @@ fi
 
 # dietpi-installer aborts without a preset distro when there is no tty
 case ${VERSION_CODENAME:-} in
-    bookworm) DISTRO_TARGET=7 ;;
-    trixie)   DISTRO_TARGET=8 ;;
-    forky)    DISTRO_TARGET=9 ;;
-    *) echo "Error: unsupported Debian release '${VERSION_CODENAME:-unknown}'." >&2; exit 1 ;;
+    trixie) DISTRO_TARGET=8 ;;
+    forky)  DISTRO_TARGET=9 ;;
+    *) echo "Error: needs Debian trixie or forky, this is '${VERSION_CODENAME:-unknown}'. Upgrade or reinstall first." >&2; exit 1 ;;
 esac
 
 # the installer keys its bootloader and kernel choice off the hardware model

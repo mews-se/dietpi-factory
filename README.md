@@ -6,7 +6,7 @@
 ![Deploys to: Proxmox](https://img.shields.io/badge/deploys%20to-Proxmox-E57000.svg?logo=proxmox&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-dietpi-factory sets up new [DietPi](https://github.com/MichaIng/DietPi) machines unattended. Describe the setup once in a profile - hostname, network, SSH, software - and deploy it to a Proxmox VM, a flashable image for the Pi and bare metal, or a Debian system that is already running. The machine boots headless and configures itself, driven by DietPi's own automation.
+dietpi-factory sets up new [DietPi](https://github.com/MichaIng/DietPi) machines unattended. Describe the setup once in a profile - hostname, network, SSH, software - and deploy it to a Proxmox VM, a flashable image for the Pi and bare metal, or a Debian system that is already running. Debian trixie is the default and forky works too. The machine boots headless and configures itself, driven by DietPi's own automation.
 
 ## Profiles
 
@@ -46,7 +46,7 @@ Run as root on any Linux box:
 sudo scripts/bake-image.sh RPi5 profiles/myprofile
 ```
 
-The image argument is a name or search term matched against [dietpi.com/downloads/images](https://dietpi.com/downloads/images/), a URL or a local file. A partial match like `RPi5` opens a menu with the variants, no argument lists every image. Downloads are cached and verified in /var/cache/dietpi-factory and reused across runs. The result lands in build/ under the current directory as a ready-to-flash .img for dd or Etcher. A `dietpi-wifi.txt` in the profile directory is copied into the image too; the wizard writes none and turns WiFi off, so for a wireless Pi add the file and `AUTO_SETUP_NET_WIFI_ENABLED=1` by hand. The output is published atomically; when two bakes write the same output name, the last one finished wins.
+The image argument is a name or search term matched against [dietpi.com/downloads/images](https://dietpi.com/downloads/images/), a URL or a local file. A partial match like `RPi5` opens a menu with the variants, no argument lists every image. Trixie is preselected in the menu and bookworm images are left out. Downloads are cached and verified in /var/cache/dietpi-factory and reused across runs. The result lands in build/ under the current directory as a ready-to-flash .img for dd or Etcher. A `dietpi-wifi.txt` in the profile directory is copied into the image too; the wizard writes none and turns WiFi off, so for a wireless Pi add the file and `AUTO_SETUP_NET_WIFI_ENABLED=1` by hand. The output is published atomically; when two bakes write the same output name, the last one finished wins.
 
 ## Convert an existing Debian system
 
@@ -56,7 +56,7 @@ Run on the target machine (VPS, VM or bare metal):
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/mews-se/dietpi-factory/main/vps/convert-to-dietpi.sh)"
 ```
 
-Treat it as a reinstall: everything outside the base system is removed, including user home directories, and the SSH host keys are reset. Hardware model and Debian release (bookworm, trixie or forky) are detected automatically, and the profile's SSH key is installed for root before the reboot. Make sure the profile carries your SSH key before converting a remote machine. `ASSUME_YES=1` skips the confirmation.
+Treat it as a reinstall: everything outside the base system is removed, including user home directories, and the SSH host keys are reset. Hardware model and Debian release (trixie or forky) are detected automatically, and the profile's SSH key is installed for root before the reboot. Make sure the profile carries your SSH key before converting a remote machine. `ASSUME_YES=1` skips the confirmation.
 
 The conversion purges whatever manages the network today, and the installer downloads its own packages only afterwards. A session running over a wireless interface that ifupdown does not manage is therefore refused outright: the run would die offline halfway and the machine would not come back. Convert those over Ethernet, or flash an image instead. On hardware that can use WiFi the script asks whether to install the WiFi stack; answer yes and the SSID and key are carried over from NetworkManager, netplan or wpa_supplicant (a `dietpi-wifi.txt` in the profile wins), the country code from wpa_supplicant or `iw reg get`. `WIFI=0|1` answers up front.
 

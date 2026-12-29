@@ -58,7 +58,7 @@ CORES=$(ask "CPU" "Number of cores:" "2")
 RAM=$(ask "Memory" "RAM in MiB:" "2048")
 DISK=$(ask "Disk" "Disk size in GiB (image is grown to this):" "8")
 BRIDGE=$(ask "Network" "Bridge:" "vmbr0")
-DISTRO=$(ask "Distro" "Debian release (Bookworm/Trixie/Forky):" "Trixie")
+DISTRO=$(ask "Distro" "Debian release (Trixie/Forky):" "Trixie")
 FIRMWARE=$(ask "Firmware" "Firmware (bios/uefi):" "bios")
 
 require_uint "VM ID" "$VMID" 100 999999999
@@ -69,10 +69,9 @@ require_uint "disk size" "$DISK" 1 65536
 # the image URL is case sensitive, catch a typo here instead of as a 404
 # halfway through the run
 case ${DISTRO,,} in
-    bookworm) DISTRO=Bookworm ;;
-    trixie)   DISTRO=Trixie ;;
-    forky)    DISTRO=Forky ;;
-    *) echo "Error: unknown Debian release '$DISTRO', use Bookworm, Trixie or Forky." >&2; exit 1 ;;
+    trixie) DISTRO=Trixie ;;
+    forky)  DISTRO=Forky ;;
+    *) echo "Error: unknown Debian release '$DISTRO', use Trixie or Forky." >&2; exit 1 ;;
 esac
 FIRMWARE=${FIRMWARE,,}
 case $FIRMWARE in
