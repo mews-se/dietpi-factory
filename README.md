@@ -84,7 +84,7 @@ A few things learned the hard way: dietpi-installer replaces dietpi.txt (the pro
 
 ## Credits
 
-[DietPi](https://github.com/MichaIng/DietPi) by MichaIng does the actual heavy lifting, this factory just feeds its automation. The one liner style is borrowed from [community-scripts](https://community-scripts.github.io/ProxmoxVE/) and the VM import took inspiration from [dazeb's proxmox-dietpi-installer](https://github.com/dazeb/proxmox-dietpi-installer).
+[DietPi](https://github.com/MichaIng/DietPi) by MichaIng does the actual heavy lifting, this factory just feeds its automation. The one liner style is borrowed from [community-scripts](https://community-scripts.org/) and the VM import took inspiration from [dazeb's proxmox-dietpi-installer](https://github.com/dazeb/proxmox-dietpi-installer).
 
 ## License
 
